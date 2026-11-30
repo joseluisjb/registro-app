@@ -24,10 +24,15 @@ class RegistroViewModel : ViewModel() {
             try {
                 registrarUsuarioUseCase(nombre, email, password)
                 state = state.copy(isLoading = false, registroExitoso = true)
+            } catch (e: java.io.IOException) {
+                state = state.copy(
+                    isLoading = false,
+                    error = "Sin conexión. Verifica tu red e intenta de nuevo."
+                )
             } catch (e: Exception) {
                 state = state.copy(
                     isLoading = false,
-                    error = e.message ?: "Fallo de conexión con el servidor"
+                    error = e.message ?: "Error inesperado. Intenta de nuevo."
                 )
             }
         }
